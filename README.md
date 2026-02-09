@@ -1,83 +1,174 @@
-# Networking Project: Python UDP Client-Server Communication
+TypeScript Project: Virtual Camera Monitoring System
+Overview
+Project Description
 
-## Overview
+As a software engineer exploring TypeScript and asynchronous programming, I developed a Virtual Camera Monitoring System using Node.js and TypeScript.
+This project simulates a camera that activates automatically when sensor values exceed a predefined threshold.
 
-### Project Description
-This project is a **UDP-based Client-Server Communication Tool** developed in Python using the native `socket` library.  
-It demonstrates **connectionless network communication** by enabling real-time data exchange between a macOS client and a Raspberry Pi server.
+The system is designed as a terminal-based application, focusing on software architecture rather than physical hardware control. It demonstrates core TypeScript features such as strong typing, classes, recursion, asynchronous execution, and exception handling.
 
-The system consists of two separate programs:
+The project consists of the following components:
 
-- **UDP Server (Raspberry Pi / Kali Linux)**  
-  Listens on a specific port (`9999`), processes incoming datagrams, and returns responses based on predefined commands.
+Sensor Module: Generates asynchronous sensor data.
 
-- **Interactive UDP Client (macOS)**  
-  A terminal-based interface that allows users to send requests to the server and display responses in real time.
+Camera Module: Simulates camera operations such as start, stop, and photo capture.
 
-This project focuses on understanding **low-level networking concepts** rather than using high-level frameworks.
+Monitoring System: Orchestrates sensor input and camera activation logic.
 
----
+Purpose of the Project
 
-## Purpose of the Project
+The primary goal of this project was to gain hands-on experience with TypeScript as a strongly typed superset of JavaScript. Through this project, I aimed to:
 
-The primary goal of this project was to strengthen my understanding of **network programming and the OSI model** by implementing UDP communication from scratch.
+Understand how TypeScript improves reliability with static typing.
 
-Through this project, I aimed to:
+Practice designing modular systems using classes and encapsulation.
 
-- Understand the core differences between **TCP (connection-oriented)** and **UDP (connectionless)** communication
-- Learn how data is encoded, transmitted, and decoded using **UTF-8**
-- Practice working directly with the **Socket API**
-- Troubleshoot real networking issues, including routing conflicts between **Wi-Fi and Ethernet** on a Raspberry Pi
+Implement asynchronous logic using async/await.
 
----
+Apply recursion in a practical example.
 
-## Software Demo Video
+Learn how to throw and handle custom exceptions.
 
-📺 **Demo Video**  
-[Software Demo Video](https://youtu.be/eOVef9qlVGs)
+Build terminal-based software suitable for Node.js environments.
 
----
+Software Demo
 
-## Development Environment
+This project runs entirely in the terminal and displays real-time output such as:
 
-### Tools & Infrastructure
-- **Hardware**
-  - MacBook Air (Client)
-  - Raspberry Pi 4 (Server)
-- **Operating Systems**
-  - macOS
-  - Kali Linux
-- **Network Configuration**
-  - Direct Ethernet connection
-  - Static IP address: `192.168.2.3`
-- **Editors**
-  - Visual Studio Code
-  - Nano
+Sensor values
 
----
+Camera activation messages
 
-## Programming Language & Libraries
+Error handling messages
 
-### Language
-- **Python 3.x**
+Stored sensor history
 
-### Libraries
-- `socket` – Implements UDP-based network communication
-- `datetime` – Generates real-time server timestamps
-- `random` – Produces random values for dynamic responses
+(Execution via node dist/index.js after TypeScript compilation)
 
----
+Development Environment
+Tools & Infrastructure
 
-## Networking Implementation Details
+Operating System: macOS / Linux
 
-This project satisfies the following networking requirements:
+Runtime: Node.js (v18+)
 
-### 1. Client-Server Architecture
-- The client and server are implemented as **separate programs**
-- Communication occurs through UDP datagrams
+Editor: Visual Studio Code
 
-### 2. Protocol
-- **UDP (User Datagram Protocol)**
-- Implemented using:
-  ```python
-  socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+Build Tool: TypeScript Compiler (tsc)
+
+Programming Language & Libraries
+
+TypeScript
+
+Strong typing and type inference
+
+Class-based architecture
+
+Custom error handling
+
+Node.js Standard Libraries
+
+console for terminal output
+
+Promise and setTimeout for async simulation
+
+System Design Overview
+Core Components
+
+Camera Class
+
+Simulates camera behavior
+
+Methods:
+
+start()
+
+stop()
+
+takePhoto()
+
+Sensor Class
+
+Asynchronously generates random sensor values
+
+Simulates real-world sensor delays
+
+MonitoringSystem Class
+
+Coordinates sensor readings and camera activation
+
+Stores sensor history in a list
+
+Validates sensor input and throws exceptions when invalid
+
+Recursive Utility Function
+
+Fibonacci calculation implemented using recursion
+
+Demonstrates recursive logic independent of system flow
+
+Technical Requirements Fulfilled
+
+This project satisfies the following module requirements:
+
+Display output to the terminal
+
+Uses console.log() extensively
+
+Recursion
+
+Implemented via a recursive Fibonacci function
+
+Classes
+
+Camera, Sensor, MonitoringSystem, and custom Error class
+
+Lists
+
+Stores historical sensor values in an array
+
+Asynchronous functions
+
+Sensor reading and monitoring loop use async/await
+
+Exception Handling
+
+Custom SensorError class
+
+try/catch blocks to handle runtime issues
+
+Example Use Case
+
+The system periodically reads sensor values.
+
+If a value exceeds the defined threshold:
+
+The camera starts
+
+A photo is “captured”
+
+The camera stops
+
+All sensor values are stored and displayed at the end of execution.
+
+Useful Websites
+
+TypeScript Official Documentation
+
+Node.js Documentation
+
+MDN Web Docs – JavaScript Promises
+
+Future Work
+
+Connect the system to a real camera module (e.g., Raspberry Pi Camera).
+
+Replace simulated sensors with real hardware input.
+
+Add file logging for sensor data.
+
+Implement unit testing using Jest.
+
+Introduce ESLint/TSLint for static code analysis.
+
+Extend the system into a web-based dashboard.
