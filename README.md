@@ -1,174 +1,38 @@
-TypeScript Project: Virtual Camera Monitoring System
 Overview
-Project Description
+As a software engineer, I am constantly exploring the intersection of high-level programming languages and hardware interaction. This project is a focused effort to master TypeScript in a Resource-constrained environment, specifically the Raspberry Pi, to build a robust automated monitoring system. My goal was to move beyond simple scripts and implement professional software engineering patterns—such as Object-Oriented Programming (OOP), Asynchronous processing, and Recursive logic—to control physical hardware.
 
-As a software engineer exploring TypeScript and asynchronous programming, I developed a Virtual Camera Monitoring System using Node.js and TypeScript.
-This project simulates a camera that activates automatically when sensor values exceed a predefined threshold.
+The software is a Smart Camera Monitoring System. It simulates a sensor-driven environment where the system continuously polls for data. When specific environmental thresholds are met, the system autonomously triggers the Raspberry Pi camera module to capture high-definition still images.
 
-The system is designed as a terminal-based application, focusing on software architecture rather than physical hardware control. It demonstrates core TypeScript features such as strong typing, classes, recursion, asynchronous execution, and exception handling.
+The purpose of creating this software was to solve the challenge of synchronizing asynchronous hardware events (like camera shutter lag and sensor polling) with a clean, maintainable codebase. I specifically chose to implement a recursive monitoring algorithm to explore alternatives to standard iterative loops, ensuring the system can handle state transitions gracefully.
 
-The project consists of the following components:
-
-Sensor Module: Generates asynchronous sensor data.
-
-Camera Module: Simulates camera operations such as start, stop, and photo capture.
-
-Monitoring System: Orchestrates sensor input and camera activation logic.
-
-Purpose of the Project
-
-The primary goal of this project was to gain hands-on experience with TypeScript as a strongly typed superset of JavaScript. Through this project, I aimed to:
-
-Understand how TypeScript improves reliability with static typing.
-
-Practice designing modular systems using classes and encapsulation.
-
-Implement asynchronous logic using async/await.
-
-Apply recursion in a practical example.
-
-Learn how to throw and handle custom exceptions.
-
-Build terminal-based software suitable for Node.js environments.
-
-Software Demo
-
-This project runs entirely in the terminal and displays real-time output such as:
-
-Sensor values
-
-Camera activation messages
-
-Error handling messages
-
-Stored sensor history
-
-(Execution via node dist/index.js after TypeScript compilation)
+Software Demo Video
 
 Development Environment
-Tools & Infrastructure
+To ensure a modern development workflow on Linux-based hardware, I used the following tools:
 
-Operating System: macOS / Linux
+Raspberry Pi 4/5: The primary hardware platform.
 
-Runtime: Node.js (v18+)
+Visual Studio Code (Remote SSH): For writing and debugging code directly on the Pi.
 
-Editor: Visual Studio Code
+Node.js & NPM: As the runtime environment and package manager.
 
-Build Tool: TypeScript Compiler (tsc)
+TypeScript Compiler (tsc): To provide static typing and catch errors before deployment.
 
-Programming Language & Libraries
+rpicam-apps (libcamera): The native Raspberry Pi camera stack for hardware interfacing.
 
-TypeScript
+Programming Language: This project is written entirely in TypeScript. I utilized advanced features including:
 
-Strong typing and type inference
+Classes and Encapsulation for hardware abstraction.
 
-Class-based architecture
+Promises and Async/Await for non-blocking camera operations.
 
-Custom error handling
-
-Node.js Standard Libraries
-
-console for terminal output
-
-Promise and setTimeout for async simulation
-
-System Design Overview
-Core Components
-
-Camera Class
-
-Simulates camera behavior
-
-Methods:
-
-start()
-
-stop()
-
-takePhoto()
-
-Sensor Class
-
-Asynchronously generates random sensor values
-
-Simulates real-world sensor delays
-
-MonitoringSystem Class
-
-Coordinates sensor readings and camera activation
-
-Stores sensor history in a list
-
-Validates sensor input and throws exceptions when invalid
-
-Recursive Utility Function
-
-Fibonacci calculation implemented using recursion
-
-Demonstrates recursive logic independent of system flow
-
-Technical Requirements Fulfilled
-
-This project satisfies the following module requirements:
-
-Display output to the terminal
-
-Uses console.log() extensively
-
-Recursion
-
-Implemented via a recursive Fibonacci function
-
-Classes
-
-Camera, Sensor, MonitoringSystem, and custom Error class
-
-Lists
-
-Stores historical sensor values in an array
-
-Asynchronous functions
-
-Sensor reading and monitoring loop use async/await
-
-Exception Handling
-
-Custom SensorError class
-
-try/catch blocks to handle runtime issues
-
-Example Use Case
-
-The system periodically reads sensor values.
-
-If a value exceeds the defined threshold:
-
-The camera starts
-
-A photo is “captured”
-
-The camera stops
-
-All sensor values are stored and displayed at the end of execution.
+Recursive Functions for the monitoring heartbeat.
 
 Useful Websites
+During the 30+ hours of development and debugging, the following resources were invaluable:
 
-TypeScript Official Documentation
+TypeScript Documentation - For mastering class structures and asynchronous types.
 
-Node.js Documentation
+Raspberry Pi Documentation - Camera - For understanding the rpicam-still CLI arguments.
 
-MDN Web Docs – JavaScript Promises
-
-Future Work
-
-Connect the system to a real camera module (e.g., Raspberry Pi Camera).
-
-Replace simulated sensors with real hardware input.
-
-Add file logging for sensor data.
-
-Implement unit testing using Jest.
-
-Introduce ESLint/TSLint for static code analysis.
-
-Extend the system into a web-based dashboard.
+Node.js Child Process API - For learning how to safely spawn and manage hardware processes.
