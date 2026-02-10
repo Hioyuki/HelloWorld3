@@ -8,7 +8,7 @@ The purpose of creating this software was to solve the challenge of synchronizin
 
 # Software Demo Video
 
-[Click here to watch the demo video](https://www.youtube.com/YOUR_VIDEO_URL_HERE)
+[Click here to watch the demo video]([https://www.youtube.com/YOUR_VIDEO_URL_HERE](https://youtu.be/_DFIVMWPXxk))
 
 # Development Environment
 
